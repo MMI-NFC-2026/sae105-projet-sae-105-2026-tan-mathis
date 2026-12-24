@@ -84,9 +84,12 @@ h3 {
 }
 
 .site-logo {
+  display: inline-flex;
   grid-column: 1;
   grid-row: 1;
   width: fit-content;
+  align-items: center;
+  gap: 3px;
   color: #f2f4f3;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 0;
@@ -94,26 +97,27 @@ h3 {
   text-decoration: none;
 }
 
-.site-logo::before {
+.site-logo::before,
+.footer-brand::before {
   content: "";
   display: inline-block;
-  width: 11px;
-  height: 11px;
-  margin-right: 5px;
-  border: 1px solid currentColor;
-  border-radius: 3px;
-  background:
-    radial-gradient(circle at 28% 42%, currentColor 1px, transparent 1.5px),
-    radial-gradient(circle at 72% 42%, currentColor 1px, transparent 1.5px);
-  vertical-align: 1px;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  background: url("../medias/icones/Atomic Robot Logo.avif") center / contain no-repeat;
+  filter: grayscale(1) invert(1);
+  mix-blend-mode: screen;
 }
 
 .site-logo::after {
   content: "robotica";
+  position: relative;
+  top: 2px;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 20px;
   font-weight: 400;
   letter-spacing: -0.04em;
+  line-height: 1;
 }
 
 .site-logo:hover {
@@ -650,7 +654,9 @@ h1,
 }
 
 .footer-brand {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
   margin-bottom: 10px;
   color: #f2f4f3;
   font-family: Georgia, "Times New Roman", serif;
